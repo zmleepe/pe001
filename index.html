@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat Export - Agent</title>
+</head>
+<body style="font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.7; color: #334155; max-width: 800px; margin: 0 auto; padding: 40px 24px; background-color: #ffffff;">
+<h1 style="font-size: 28px; font-weight: 700; color: #0f172a; margin: 0 0 8px 0; letter-spacing: -0.02em;">Chat Export - Agent</h1>
+<div style="font-size: 14px; color: #64748b; margin-bottom: 32px; font-weight: 500;">Exported: 2026-12-12 11:40:06<br>Timezone: UTC+09:00</div>
+<div style="padding: 24px 0; border-bottom: 1px solid #f1f5f9;"><div style="font-size: 18px; font-weight: 700; margin-bottom: 10px; color: #141419;">User</div><div style="word-break: break-word; overflow-wrap: anywhere; color: #1e293b;" class="md"><p style="margin: 8px 0;">[체육] 던지는 각도와 처음 속도를 슬라이더로 바꾸면 공이 날아가는 포물선과 비거리·최고 높이가 표시되는 던지기 시뮬레이터를 만들어 줘.
+이전 궤적을 겹쳐 비교하고, 목표 지점에 맞히는 미션 모드로 최적 각도를 스스로 찾게 해 줘.
+단일 HTML 파일, 한국어, 교실 TV에서 보이도록 큰 글씨로 만들어 줘.</p></div></div>
+<div style="padding: 24px 0 0 0;"><div style="font-size: 18px; font-weight: 700; margin-bottom: 10px; color: #5B49E9;">Assistant<span style="font-size: 13px; font-weight: 500; color: #64748b;"> · Gemini 4 Argon</span></div><div style="word-break: break-word; overflow-wrap: anywhere; color: #1e293b;" class="md"><p style="margin: 8px 0;">교실 TV나 전자칠판에서 바로 열어 체육 수업에 활용할 수 있는 <strong style="font-weight: 700; color: #0f172a;">단일 HTML 파일 포물선 던지기 시뮬레이터</strong>입니다. 인터넷 연결이나 외부 라이브러리 없이 파일 하나로 모든 기능이 작동합니다.</p>
+<h3 style="font-size: 17px; font-weight: 700; color: #0f172a; line-height: 1.35; margin: 18px 0 6px; page-break-after: avoid; break-after: avoid;">주요 기능 및 수업 활용 포인트</h3>
+<ol style="margin: 8px 0; padding-left: 22px;">
+<li style="margin: 4px 0; page-break-inside: avoid; break-inside: avoid;"><strong style="font-weight: 700; color: #0f172a;">교실 TV 최적화 화면</strong>: 멀리 앉은 학생도 숫자와 궤적을 선명하게 볼 수 있도록 대형 글씨, 고대비 색상(칠판 다크 테마 / 밝은 테마 전환), 큼직한 슬라이더와 터치용 미세 조절 버튼(<code style="background-color: #f1f5f9; padding: 3px 6px; border-radius: 4px; font-size: 13.5px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #e11d48;">-5°</code>, <code style="background-color: #f1f5f9; padding: 3px 6px; border-radius: 4px; font-size: 13.5px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #e11d48;">-1°</code>, <code style="background-color: #f1f5f9; padding: 3px 6px; border-radius: 4px; font-size: 13.5px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #e11d48;">+1°</code>, <code style="background-color: #f1f5f9; padding: 3px 6px; border-radius: 4px; font-size: 13.5px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #e11d48;">+5°</code>)을 적용했습니다.</li>
+<li style="margin: 4px 0; page-break-inside: avoid; break-inside: avoid;"><strong style="font-weight: 700; color: #0f172a;">이전 궤적 겹쳐 비교</strong>: 공을 던질 때마다 각 궤적이 고유한 색상과 번호(<code style="background-color: #f1f5f9; padding: 3px 6px; border-radius: 4px; font-size: 13.5px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #e11d48;">#1</code>, <code style="background-color: #f1f5f9; padding: 3px 6px; border-radius: 4px; font-size: 13.5px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #e11d48;">#2</code>…), 최고점·착지점 라벨과 함께 화면에 유지되어 각도별 포물선 형태와 비거리를 한눈에 비교할 수 있습니다.</li>
+<li style="margin: 4px 0; page-break-inside: avoid; break-inside: avoid;"><strong style="font-weight: 700; color: #0f172a;">스스로 최적 각도를 찾는 3단계 미션 모드</strong>:
+<ul style="margin: 8px 0; padding-left: 22px;">
+<li style="margin: 4px 0; page-break-inside: avoid; break-inside: avoid;"><strong style="font-weight: 700; color: #0f172a;">미션 1 (최적 각도 찾기)</strong>: 가장 멀리 있는 황금 과녁을 맞히며 최대 비거리가 나오는 최적 각도(지면 기준 $45^\circ$, 어깨 높이 기준 약 $42^\circ\sim43^\circ$)를 스스로 발견합니다.</li>
+<li style="margin: 4px 0; page-break-inside: avoid; break-inside: avoid;"><strong style="font-weight: 700; color: #0f172a;">미션 2 (목표 과녁 명중)</strong>: 무작위 목표 거리에 맞춰 각도를 추론하고 영점을 조절합니다.</li>
+<li style="margin: 4px 0; page-break-inside: avoid; break-inside: avoid;"><strong style="font-weight: 700; color: #0f172a;">미션 3 (낮은 탄도 vs 높은 탄도)</strong>: 같은 목표 지점에 도달하는 두 가지 각도(예: $30^\circ$와 $60^\circ$)를 모두 찾아 체육 경기에서의 송구·투척 전략을 이해합니다.</li>
+</ul>
+</li>
+<li style="margin: 4px 0; page-break-inside: avoid; break-inside: avoid;"><strong style="font-weight: 700; color: #0f172a;">교실 수업용 단축키</strong>: <code style="background-color: #f1f5f9; padding: 3px 6px; border-radius: 4px; font-size: 13.5px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #e11d48;">스페이스바</code>(공 던지기), <code style="background-color: #f1f5f9; padding: 3px 6px; border-radius: 4px; font-size: 13.5px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #e11d48;">←</code>/<code style="background-color: #f1f5f9; padding: 3px 6px; border-radius: 4px; font-size: 13.5px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #e11d48;">→</code>(각도 조절), <code style="background-color: #f1f5f9; padding: 3px 6px; border-radius: 4px; font-size: 13.5px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #e11d48;">↑</code>/<code style="background-color: #f1f5f9; padding: 3px 6px; border-radius: 4px; font-size: 13.5px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #e11d48;">↓</code>(속도 조절), <code style="background-color: #f1f5f9; padding: 3px 6px; border-radius: 4px; font-size: 13.5px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #e11d48;">R</code>(궤적 지우기), <code style="background-color: #f1f5f9; padding: 3px 6px; border-radius: 4px; font-size: 13.5px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #e11d48;">F</code>(전체화면).</li>
+</ol>
+<hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 20px 0;">
+<h3 style="font-size: 17px; font-weight: 700; color: #0f172a; line-height: 1.35; margin: 18px 0 6px; page-break-after: avoid; break-after: avoid;">저장 및 실행 방법</h3>
+<p style="margin: 8px 0;">아래 코드를 복사하여 메모장이나 텍스트 편집기에 붙여넣고 <strong style="font-weight: 700; color: #0f172a;"><code style="background-color: #f1f5f9; padding: 3px 6px; border-radius: 4px; font-size: 13.5px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #e11d48;">던지기_시뮬레이터.html</code></strong> 로 저장한 뒤, 크롬·엣지 등 웹 브라우저로 열면 바로 실행됩니다.</p>
+<pre style="background-color: #0f172a; padding: 16px 20px; border-radius: 8px; margin: 12px 0; white-space: pre-wrap; word-wrap: break-word; overflow-wrap: anywhere; max-width: 100%; page-break-inside: avoid; break-inside: avoid;"><code class="language-html" style="background: none; padding: 0; color: #f8fafc; font-size: 14px; line-height: 1.6; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;">&#x3C;!DOCTYPE html>
+&#x3C;html lang="ko">
+&#x3C;head>
+  &#x3C;meta charset="UTF-8" />
+  &#x3C;meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  &#x3C;title>[체육] 포물선 던지기 시뮬레이터&#x3C;/title>
+  &#x3C;style>
+    :root {
+      --bg-main: #0f172a;
+      --bg-panel: #1e293b;
+      --bg-card: #0b1324;
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --accent-blue: #38bdf8;
+      --accent-green: #22c55e;
+      --accent-amber: #f59e0b;
+      --accent-red: #ef4444;
+      --accent-purple: #a855f7;
+      --canvas-sky-top: #0c192c;
+      --canvas-sky-bottom: #1e293b;
+      --canvas-ground: #14532d;
+      --canvas-ground-line: #22c55e;
+      --canvas-grid: rgba(148, 163, 184, 0.16);
+    }
+
+    body.light-mode {
+      --bg-main: #f1f5f9;
+      --bg-panel: #ffffff;
+      --bg-card: #f8fafc;
+      --text-main: #0f172a;
+      --text-sub: #334155;
+      --text-muted: #64748b;
+      --border-color: #cbd5e1;
+      --accent-blue: #0284c7;
+      --accent-green: #16a34a;
+      --accent-amber: #d97706;
+      --accent-red: #dc2626;
+      --accent-purple: #7e22ce;
+      --canvas-sky-top: #e0f2fe;
+      --canvas-sky-bottom: #f0f9ff;
+      --canvas-ground: #dcfce7;
+      --canvas-ground-line: #16a34a;
+      --canvas-grid: rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    body {
+      font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 14px 20px;
+      gap: 14px;
+      overflow-x: hidden;
+    }
+
+    /* 상단 헤더 */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--bg-panel);
+      padding: 12px 20px;
+      border-radius: 16px;
+      border: 2px solid var(--border-color);
+    }
+
+    .title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .badge-subject {
+      background: var(--accent-blue);
+      color: #000;
+      font-weight: 900;
+      font-size: 1.3rem;
+      padding: 6px 14px;
+      border-radius: 10px;
+    }
+
+    .header h1 {
+      font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+
+    .mode-tabs {
+      display: flex;
+      gap: 10px;
+    }
+
+    .mode-tab {
+      font-size: 1.35rem;
+      font-weight: 800;
+      padding: 10px 22px;
+      border-radius: 12px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-sub);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .mode-tab.active {
+      background: var(--accent-amber);
+      color: #000;
+      border-color: var(--accent-amber);
+      transform: scale(1.02);
+    }
+
+    .util-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    .util-btn {
+      font-size: 1.15rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .util-btn:hover {
+      border-color: var(--accent-blue);
+    }
+
+    /* 메인 레이아웃 */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 470px;
+      gap: 16px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    @media (max-width: 1280px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 좌측 시각화 영역 */
+    .visual-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    /* 실시간 수치 전광판 */
+    .scoreboard {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .score-card {
+      background: var(--bg-panel);
+      border: 2px solid var(--border-color);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .score-card.highlight-dist {
+      border-color: var(--accent-green);
+      background: rgba(34, 197, 94, 0.1);
+    }
+
+    .score-card.highlight-height {
+      border-color: var(--accent-amber);
+      background: rgba(245, 158, 11, 0.1);
+    }
+
+    .score-label {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+
+    .score-value {
+      font-size: clamp(1.9rem, 2.7vw, 2.7rem);
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .score-sub {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* 미션 모드 상단 바 */
+    .mission-bar {
+      display: none;
+      background: var(--bg-panel);
+      border: 3px solid var(--accent-amber);
+      border-radius: 14px;
+      padding: 14px 18px;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mission-bar.visible {
+      display: flex;
+    }
+
+    .mission-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .mission-types {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mission-type-btn {
+      font-size: 1.15rem;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+
+    .mission-type-btn.active {
+      background: var(--accent-blue);
+      color: #000;
+      border-color: var(--accent-blue);
+    }
+
+    .new-target-btn {
+      font-size: 1.15rem;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent-amber);
+      color: #000;
+      cursor: pointer;
+    }
+
+    .mission-desc {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.35;
+    }
+
+    .mission-feedback {
+      font-size: 1.3rem;
+      font-weight: 800;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      color: var(--accent-blue);
+      border-left: 6px solid var(--accent-blue);
+    }
+
+    .mission-feedback.success {
+      color: var(--accent-green);
+      border-left-color: var(--accent-green);
+      background: rgba(34, 197, 94, 0.14);
+    }
+
+    /* 캔버스 래퍼 */
+    .canvas-container {
+      position: relative;
+      flex: 1;
+      min-height: 430px;
+      background: var(--bg-panel);
+      border: 2px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .canvas-overlay-info {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      display: flex;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .overlay-pill {
+      background: rgba(15, 23, 42, 0.82);
+      color: #f8fafc;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* 우측 컨트롤 패널 */
+    .control-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .control-box {
+      background: var(--bg-panel);
+      border: 2px solid var(--border-color);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .control-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+
+    .control-val {
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: var(--accent-blue);
+    }
+
+    /* 대형 슬라이더 스타일 */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 18px;
+      background: var(--bg-card);
+      border-radius: 10px;
+      border: 2px solid var(--border-color);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+      border: 4px solid #fff;
+      cursor: pointer;
+    }
+
+    input[type="range"]:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .step-btns, .preset-btns {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+
+    .step-btn, .preset-btn {
+      font-size: 1.15rem;
+      font-weight: 800;
+      padding: 8px 4px;
+      border-radius: 10px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .step-btn:hover, .preset-btn:hover {
+      border-color: var(--accent-blue);
+      background: rgba(56, 189, 248, 0.15);
+    }
+
+    .option-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .height-toggle {
+      display: flex;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .height-btn {
+      flex: 1;
+      font-size: 1.1rem;
+      font-weight: 800;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+
+    .height-btn.active {
+      background: var(--accent-blue);
+      color: #000;
+      border-color: var(--accent-blue);
+    }
+
+    /* 발사 및 액션 버튼 */
+    .action-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .throw-btn {
+      font-size: 1.8rem;
+      font-weight: 900;
+      padding: 16px;
+      border-radius: 14px;
+      border: none;
+      background: var(--accent-green);
+      color: #052e16;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .throw-btn:active {
+      transform: scale(0.98);
+    }
+
+    .sub-action-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 8px;
+    }
+
+    .sub-btn {
+      font-size: 1.15rem;
+      font-weight: 800;
+      padding: 12px 10px;
+      border-radius: 12px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .sub-btn:hover {
+      border-color: var(--accent-amber);
+    }
+
+    /* 이전 궤적 비교 리스트 */
+    .history-box {
+      background: var(--bg-panel);
+      border: 2px solid var(--border-color);
+      border-radius: 16px;
+      padding: 14px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 180px;
+      max-height: 270px;
+    }
+
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .history-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .history-list {
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 4px;
+    }
+
+    .history-item {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card);
+      padding: 8px 12px;
+      border-radius: 10px;
+      border-left: 6px solid #fff;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .history-badge {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 900;
+      color: #000;
+      font-size: 1.05rem;
+    }
+
+    .history-metrics {
+      text-align: right;
+      font-weight: 800;
+    }
+
+    .best-crown {
+      background: var(--accent-amber);
+      color: #000;
+      font-size: 0.95rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-left: 6px;
+    }
+
+    .empty-history {
+      color: var(--text-muted);
+      font-size: 1.15rem;
+      text-align: center;
+      padding: 22px 0;
+      font-weight: 600;
+    }
+  &#x3C;/style>
+&#x3C;/head>
+&#x3C;body>
+
+  &#x3C;!-- 상단 헤더 -->
+  &#x3C;header class="header">
+    &#x3C;div class="title-wrap">
+      &#x3C;span class="badge-subject">체육&#x3C;/span>
+      &#x3C;h1>포물선 공 던지기 &#x26; 최적 각도 시뮬레이터&#x3C;/h1>
+    &#x3C;/div>
+
+    &#x3C;div class="mode-tabs">
+      &#x3C;button class="mode-tab active" id="tabFree" onclick="switchMode('free')">🔬 자유 비교 모드&#x3C;/button>
+      &#x3C;button class="mode-tab" id="tabMission" onclick="switchMode('mission')">🎯 미션 모드 (최적 각도 찾기)&#x3C;/button>
+    &#x3C;/div>
+
+    &#x3C;div class="util-btns">
+      &#x3C;button class="util-btn" id="btnSound" onclick="toggleSound()">🔊 효과음 켜짐&#x3C;/button>
+      &#x3C;button class="util-btn" id="btnTheme" onclick="toggleTheme()">☀️ 밝은 화면&#x3C;/button>
+      &#x3C;button class="util-btn" onclick="toggleFullScreen()">📺 전체화면&#x3C;/button>
+    &#x3C;/div>
+  &#x3C;/header>
+
+  &#x3C;!-- 메인 콘텐츠 -->
+  &#x3C;main class="main-grid">
+    &#x3C;!-- 좌측: 전광판 + 미션 배너 + 캔버스 -->
+    &#x3C;section class="visual-section">
+      &#x3C;!-- 대형 수치 전광판 -->
+      &#x3C;div class="scoreboard">
+        &#x3C;div class="score-card">
+          &#x3C;div class="score-label">던지는 각도&#x3C;/div>
+          &#x3C;div class="score-value" id="dispAngle" style="color: var(--accent-blue);">45°&#x3C;/div>
+          &#x3C;div class="score-sub" id="dispAngleHint">중간 탄도 (표준)&#x3C;/div>
+        &#x3C;/div>
+        &#x3C;div class="score-card">
+          &#x3C;div class="score-label">처음 속도&#x3C;/div>
+          &#x3C;div class="score-value" id="dispSpeed">20 m/s&#x3C;/div>
+          &#x3C;div class="score-sub" id="dispSpeedKmh">시속 72.0 km/h&#x3C;/div>
+        &#x3C;/div>
+        &#x3C;div class="score-card highlight-dist">
+          &#x3C;div class="score-label">비거리 (날아간 거리)&#x3C;/div>
+          &#x3C;div class="score-value" id="dispDistance" style="color: var(--accent-green);">0.0 m&#x3C;/div>
+          &#x3C;div class="score-sub" id="dispBestDist">최고 기록: - m&#x3C;/div>
+        &#x3C;/div>
+        &#x3C;div class="score-card highlight-height">
+          &#x3C;div class="score-label">최고 높이 / 체공 시간&#x3C;/div>
+          &#x3C;div class="score-value" id="dispHeight" style="color: var(--accent-amber);">0.0 m&#x3C;/div>
+          &#x3C;div class="score-sub" id="dispTime">체공 시간: 0.00 초&#x3C;/div>
+        &#x3C;/div>
+      &#x3C;/div>
+
+      &#x3C;!-- 미션 모드 안내 바 -->
+      &#x3C;div class="mission-bar" id="missionBar">
+        &#x3C;div class="mission-top">
+          &#x3C;div class="mission-types">
+            &#x3C;button class="mission-type-btn active" id="mBtn1" onclick="setMissionType(1)">🥇 미션 1: 최장 거리(최적 각도) 찾기&#x3C;/button>
+            &#x3C;button class="mission-type-btn" id="mBtn2" onclick="setMissionType(2)">🎯 미션 2: 목표 과녁 명중시키기&#x3C;/button>
+            &#x3C;button class="mission-type-btn" id="mBtn3" onclick="setMissionType(3)">👯 미션 3: 같은 거리 다른 각도(2개) 찾기&#x3C;/button>
+          &#x3C;/div>
+          &#x3C;button class="new-target-btn" onclick="generateMission()">🎲 새 미션 출제&#x3C;/button>
+        &#x3C;/div>
+        &#x3C;div class="mission-desc" id="missionDesc">
+          미션 안내가 여기에 표시됩니다.
+        &#x3C;/div>
+        &#x3C;div class="mission-feedback" id="missionFeedback">
+          각도 슬라이더를 조절하고 [🚀 공 던지기!] 버튼을 눌러 과녁을 맞혀 보세요!
+        &#x3C;/div>
+      &#x3C;/div>
+
+      &#x3C;!-- 포물선 캔버스 -->
+      &#x3C;div class="canvas-container">
+        &#x3C;canvas id="simCanvas">&#x3C;/canvas>
+        &#x3C;div class="canvas-overlay-info">
+          &#x3C;div class="overlay-pill" id="pillHeightInfo">던지는 높이: 지면 (0.0m)&#x3C;/div>
+          &#x3C;div class="overlay-pill">중력가속도: 9.8 m/s² (공기저항 무시)&#x3C;/div>
+        &#x3C;/div>
+      &#x3C;/div>
+    &#x3C;/section>
+
+    &#x3C;!-- 우측: 슬라이더 조작부 &#x26; 궤적 기록 -->
+    &#x3C;aside class="control-section">
+      &#x3C;!-- 각도 조절 -->
+      &#x3C;div class="control-box">
+        &#x3C;div class="control-header">
+          &#x3C;span class="control-title">📐 던지는 각도 조절&#x3C;/span>
+          &#x3C;span class="control-val" id="valAngleLabel">45°&#x3C;/span>
+        &#x3C;/div>
+        &#x3C;input type="range" id="sliderAngle" min="5" max="85" step="1" value="45" />
+        &#x3C;div class="step-btns">
+          &#x3C;button class="step-btn" onclick="changeAngle(-5)">-5°&#x3C;/button>
+          &#x3C;button class="step-btn" onclick="changeAngle(-1)">-1°&#x3C;/button>
+          &#x3C;button class="step-btn" onclick="setAngle(45)">45°&#x3C;/button>
+          &#x3C;button class="step-btn" onclick="changeAngle(1)">+1°&#x3C;/button>
+          &#x3C;button class="step-btn" onclick="changeAngle(5)">+5°&#x3C;/button>
+        &#x3C;/div>
+        &#x3C;div class="preset-btns">
+          &#x3C;button class="preset-btn" onclick="setAngle(15)">15°&#x3C;/button>
+          &#x3C;button class="preset-btn" onclick="setAngle(30)">30°&#x3C;/button>
+          &#x3C;button class="preset-btn" onclick="setAngle(45)">45°&#x3C;/button>
+          &#x3C;button class="preset-btn" onclick="setAngle(60)">60°&#x3C;/button>
+          &#x3C;button class="preset-btn" onclick="setAngle(75)">75°&#x3C;/button>
+        &#x3C;/div>
+      &#x3C;/div>
+
+      &#x3C;!-- 처음 속도 &#x26; 던지는 높이 조절 -->
+      &#x3C;div class="control-box">
+        &#x3C;div class="control-header">
+          &#x3C;span class="control-title">⚡ 처음 속도 조절&#x3C;/span>
+          &#x3C;span class="control-val" id="valSpeedLabel">20 m/s&#x3C;/span>
+        &#x3C;/div>
+        &#x3C;input type="range" id="sliderSpeed" min="10" max="28" step="1" value="20" />
+        &#x3C;div class="step-btns" style="grid-template-columns: repeat(4, 1fr);">
+          &#x3C;button class="step-btn" id="spdBtnM2" onclick="changeSpeed(-2)">-2 m/s&#x3C;/button>
+          &#x3C;button class="step-btn" id="spdBtnM1" onclick="changeSpeed(-1)">-1 m/s&#x3C;/button>
+          &#x3C;button class="step-btn" id="spdBtnP1" onclick="changeSpeed(1)">+1 m/s&#x3C;/button>
+          &#x3C;button class="step-btn" id="spdBtnP2" onclick="changeSpeed(2)">+2 m/s&#x3C;/button>
+        &#x3C;/div>
+
+        &#x3C;div class="option-row">
+          &#x3C;span style="font-size: 1.15rem; font-weight: 800; color: var(--text-sub);">던지는 높이:&#x3C;/span>
+          &#x3C;div class="height-toggle">
+            &#x3C;button class="height-btn active" id="btnH0" onclick="setReleaseHeight(0)">지면 기준 (0m)&#x3C;/button>
+            &#x3C;button class="height-btn" id="btnH15" onclick="setReleaseHeight(1.5)">어깨 높이 (1.5m)&#x3C;/button>
+          &#x3C;/div>
+        &#x3C;/div>
+      &#x3C;/div>
+
+      &#x3C;!-- 실행 버튼 -->
+      &#x3C;div class="action-btns">
+        &#x3C;button class="throw-btn" onclick="launchBall()">🚀 공 던지기! (Space)&#x3C;/button>
+        &#x3C;div class="sub-action-row">
+          &#x3C;button class="sub-btn" id="btnCompareAll" onclick="runFiveAnglesDemo()">📊 15°·30°·45°·60°·75° 동시 비교&#x3C;/button>
+          &#x3C;button class="sub-btn" onclick="clearHistory()">🗑️ 이전 궤적 지우기&#x3C;/button>
+        &#x3C;/div>
+      &#x3C;/div>
+
+      &#x3C;!-- 이전 궤적 비교 목록 -->
+      &#x3C;div class="history-box">
+        &#x3C;div class="history-header">
+          &#x3C;span class="history-title">📋 이전 궤적 겹쳐 비교&#x3C;/span>
+          &#x3C;span style="font-size: 1.05rem; color: var(--text-muted); font-weight: 700;" id="historyCount">0회 기록됨&#x3C;/span>
+        &#x3C;/div>
+        &#x3C;div class="history-list" id="historyList">
+          &#x3C;div class="empty-history">공을 던지면 이전 궤적이 겹쳐서 표시됩니다.&#x3C;/div>
+        &#x3C;/div>
+      &#x3C;/div>
+    &#x3C;/aside>
+  &#x3C;/main>
+
+  &#x3C;script>
+    // ====== 물리 및 상태 변수 ======
+    const G = 9.8;
+    const PALETTE = [
+      "#38bdf8", // 하늘색
+      "#f43f5e", // 코랄 레드
+      "#a855f7", // 퍼플
+      "#f59e0b", // 앰버
+      "#10b981", // 에메랄드
+      "#ec4899", // 핑크
+      "#eab308", // 옐로우
+      "#06b6d4"  // 시안
+    ];
+
+    let state = {
+      mode: "free",          // 'free' | 'mission'
+      angle: 45,             // 도 (degree)
+      speed: 20,             // m/s
+      releaseHeight: 0,      // 0m 또는 1.5m
+      soundOn: true,
+      lightMode: false,
+      trajectories: [],      // 저장된 이전 궤적 배열
+      activeAnim: null,      // 현재 날아가는 공 애니메이션 상태
+      particles: [],         // 명중 시 폭죽 파티클
+      mission: {
+        type: 1,             // 1: 최장거리 최적각도, 2: 목표과녁, 3: 쌍둥이 각도(2개)
+        targetX: 40.8,
+        tolerance: 0.9,
+        attempts: 0,
+        cleared: false,
+        hitAngles: []        // 미션 3에서 명중한 각도 기록
+      }
+    };
+
+    const canvas = document.getElementById("simCanvas");
+    const ctx = canvas.getContext("2d");
+
+    // ====== 효과음 (Web Audio API 내장 합성음) ======
+    let audioCtx = null;
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+    }
+
+    function playSound(type) {
+      if (!state.soundOn) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+
+        if (type === "launch") {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.exponentialRampToValueAtTime(520, now + 0.18);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.linearRampToValueAtTime(0.01, now + 0.2);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.2);
+        } else if (type === "land") {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(140, now);
+          osc.frequency.exponentialRampToValueAtTime(55, now + 0.15);
+          gain.gain.setValueAtTime(0.25, now);
+          gain.gain.linearRampToValueAtTime(0.01, now + 0.16);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.16);
+        } else if (type === "win") {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+            gain.gain.setValueAtTime(0.22, now + idx * 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.008, now + idx * 0.09 + 0.28);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.09);
+            osc.stop(now + idx * 0.09 + 0.29);
+          });
+        }
+      } catch (e) {}
+    }
+
+    // ====== 물리 계산 함수 ======
+    function calculatePhysics(angleDeg, speed, h0) {
+      const rad = (angleDeg * Math.PI) / 180;
+      const vx = speed * Math.cos(rad);
+      const vy = speed * Math.sin(rad);
+
+      // h0 + vy*t - 0.5*G*t^2 = 0 의 양의 해
+      const flightTime = (vy + Math.sqrt(vy * vy + 2 * G * h0)) / G;
+      const distance = vx * flightTime;
+      const peakTime = vy / G;
+      const maxHeight = h0 + (vy * vy) / (2 * G);
+      const peakX = vx * peakTime;
+
+      // 궤적 포인트 샘플링
+      const points = [];
+      const steps = 90;
+      for (let i = 0; i &#x3C;= steps; i++) {
+        const t = (flightTime * i) / steps;
+        const x = vx * t;
+        const y = Math.max(0, h0 + vy * t - 0.5 * G * t * t);
+        points.push({ x, y, t });
+      }
+
+      return {
+        angle: angleDeg,
+        speed,
+        h0,
+        vx,
+        vy,
+        flightTime,
+        distance,
+        maxHeight,
+        peakX,
+        points
+      };
+    }
+
+    // 주어진 속도와 높이에서 이론적 최적 각도 및 최대 비거리 계산
+    function getOptimalAngleAndMaxDist(speed, h0) {
+      if (h0 === 0) {
+        const phys = calculatePhysics(45, speed, 0);
+        return { optAngle: 45, maxDist: phys.distance };
+      }
+      // h0 > 0 일 때 1도 단위로 슬라이더에서 선택 가능한 최적 각도 탐색
+      let bestAngle = 45;
+      let maxDist = 0;
+      for (let a = 5; a &#x3C;= 85; a++) {
+        const p = calculatePhysics(a, speed, h0);
+        if (p.distance > maxDist) {
+          maxDist = p.distance;
+          bestAngle = a;
+        }
+      }
+      return { optAngle: bestAngle, maxDist };
+    }
+
+    // ====== UI 업데이트 ======
+    function updateControlLabels() {
+      document.getElementById("sliderAngle").value = state.angle;
+      document.getElementById("valAngleLabel").textContent = `${state.angle}°`;
+      document.getElementById("dispAngle").textContent = `${state.angle}°`;
+
+      let angleHint = "중간 탄도 (균형)";
+      if (state.angle &#x3C; 30) angleHint = "낮은 탄도 (빠른 직선형)";
+      else if (state.angle > 55) angleHint = "높은 탄도 (긴 체공시간)";
+      else if (state.angle >= 42 &#x26;&#x26; state.angle &#x3C;= 45) angleHint = "황금 탄도 구간";
+      document.getElementById("dispAngleHint").textContent = angleHint;
+
+      document.getElementById("sliderSpeed").value = state.speed;
+      document.getElementById("valSpeedLabel").textContent = `${state.speed} m/s`;
+      document.getElementById("dispSpeed").textContent = `${state.speed} m/s`;
+      const kmh = (state.speed * 3.6).toFixed(1);
+      document.getElementById("dispSpeedKmh").textContent = `시속 ${kmh} km/h`;
+
+      document.getElementById("btnH0").classList.toggle("active", state.releaseHeight === 0);
+      document.getElementById("btnH15").classList.toggle("active", state.releaseHeight === 1.5);
+      document.getElementById("pillHeightInfo").textContent =
+        state.releaseHeight === 0 ? "던지는 높이: 지면 (0.0m)" : "던지는 높이: 어깨 높이 (1.5m)";
+    }
+
+    function setAngle(val) {
+      state.angle = Math.max(5, Math.min(85, Number(val)));
+      updateControlLabels();
+    }
+
+    function changeAngle(delta) {
+      setAngle(state.angle + delta);
+    }
+
+    function setSpeed(val) {
+      if (state.mode === "mission") return; // 미션 모드에서는 속도 고정
+      state.speed = Math.max(10, Math.min(28, Number(val)));
+      updateControlLabels();
+    }
+
+    function changeSpeed(delta) {
+      setSpeed(state.speed + delta);
+    }
+
+    function setReleaseHeight(h) {
+      state.releaseHeight = h;
+      updateControlLabels();
+      if (state.mode === "mission") {
+        generateMission(true);
+      }
+    }
+
+    document.getElementById("sliderAngle").addEventListener("input", (e) => {
+      setAngle(e.target.value);
+    });
+
+    document.getElementById("sliderSpeed").addEventListener("input", (e) => {
+      setSpeed(e.target.value);
+    });
+
+    // ====== 공 던지기 실행 ======
+    function launchBall(customAngle = null) {
+      const useAngle = customAngle !== null ? customAngle : state.angle;
+      const phys = calculatePhysics(useAngle, state.speed, state.releaseHeight);
+      const id = state.trajectories.length + 1;
+      const color = PALETTE[(id - 1) % PALETTE.length];
+
+      playSound("launch");
+
+      state.activeAnim = {
+        id,
+        color,
+        phys,
+        startTime: performance.now(),
+        duration: Math.max(650, Math.min(1600, phys.flightTime * 420))
+      };
+    }
+
+    // 15, 30, 45, 60, 75도 한 번에 비교 (자유 모드 전용)
+    function runFiveAnglesDemo() {
+      if (state.mode === "mission") {
+        switchMode("free");
+      }
+      clearHistory();
+      const demoAngles = [15, 30, 45, 60, 75];
+      demoAngles.forEach((ang, idx) => {
+        const phys = calculatePhysics(ang, state.speed, state.releaseHeight);
+        const id = idx + 1;
+        const color = PALETTE[idx % PALETTE.length];
+        state.trajectories.push({ id, color, ...phys });
+      });
+      const best = calculatePhysics(45, state.speed, state.releaseHeight);
+      updateScoreboardAfterLand(best);
+      renderHistoryList();
+      playSound("win");
+    }
+
+    function updateScoreboardAfterLand(phys) {
+      document.getElementById("dispDistance").textContent = `${phys.distance.toFixed(1)} m`;
+      document.getElementById("dispHeight").textContent = `${phys.maxHeight.toFixed(1)} m`;
+      document.getElementById("dispTime").textContent = `체공 시간: ${phys.flightTime.toFixed(2)} 초`;
+
+      let maxD = 0;
+      let maxA = 0;
+      state.trajectories.forEach((t) => {
+        if (t.distance > maxD) {
+          maxD = t.distance;
+          maxA = t.angle;
+        }
+      });
+      if (maxD > 0) {
+        document.getElementById("dispBestDist").textContent = `최고 기록: ${maxD.toFixed(1)} m (${maxA}°)`;
+      }
+    }
+
+    function renderHistoryList() {
+      const listEl = document.getElementById("historyList");
+      const countEl = document.getElementById("historyCount");
+      countEl.textContent = `${state.trajectories.length}회 기록됨`;
+
+      if (state.trajectories.length === 0) {
+        listEl.innerHTML = `&#x3C;div class="empty-history">공을 던지면 이전 궤적이 겹쳐서 표시됩니다.&#x3C;/div>`;
+        document.getElementById("dispBestDist").textContent = `최고 기록: - m`;
+        return;
+      }
+
+      let maxDist = -1;
+      state.trajectories.forEach((t) => {
+        if (t.distance > maxDist) maxDist = t.distance;
+      });
+
+      listEl.innerHTML = state.trajectories
+        .slice()
+        .reverse()
+        .map((t) => {
+          const isBest = Math.abs(t.distance - maxDist) &#x3C; 0.05 &#x26;&#x26; state.trajectories.length > 1;
+          return `
+            &#x3C;div class="history-item" style="border-left-color: ${t.color};">
+              &#x3C;span class="history-badge" style="background: ${t.color};">#${t.id}&#x3C;/span>
+              &#x3C;span>각도 &#x3C;strong>${t.angle}°&#x3C;/strong> &#x3C;small style="color:var(--text-muted);">(${t.speed}m/s)&#x3C;/small>&#x3C;/span>
+              &#x3C;span class="history-metrics">
+                비거리 &#x3C;span style="color:var(--accent-green);">${t.distance.toFixed(1)}m&#x3C;/span>
+                / 높이 ${t.maxHeight.toFixed(1)}m
+                ${isBest ? `&#x3C;span class="best-crown">👑 최장&#x3C;/span>` : ""}
+              &#x3C;/span>
+            &#x3C;/div>
+          `;
+        })
+        .join("");
+    }
+
+    function clearHistory() {
+      state.trajectories = [];
+      state.activeAnim = null;
+</code></pre></div></div>
+
+</body>
+</html>
